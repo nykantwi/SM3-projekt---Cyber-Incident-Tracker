@@ -36,6 +36,10 @@ public class ApplicationConfig {
 
         // Plugins
         config.bundledPlugins.enableRouteOverview("/routes"); // enables route overview at /routes
+        config.bundledPlugins.enableCors(cors -> cors.addRule(rule -> {
+            rule.allowHost("http://localhost:5173", "https://cit.antwi.dk");
+        }));
+        config.bundledPlugins.enableHttpAllowedMethodsOnRoutes();
     }
 
     public static String getProperty(String propName) throws IOException
