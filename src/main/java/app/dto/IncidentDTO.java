@@ -3,6 +3,7 @@ package app.dto;
 import app.entities.Incident;
 import app.enums.IncidentStatus;
 import app.enums.Severity;
+import com.fasterxml.jackson.annotation.JsonInclude;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -21,6 +22,9 @@ public class IncidentDTO {
     private IncidentStatus status;
     private Severity severity;
     private Long reportedById;
+    private String reportedByName;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private String reportedByEmail;
 
     public IncidentDTO(Incident incident) {
         this.id = incident.getId();
@@ -29,6 +33,7 @@ public class IncidentDTO {
         this.status = incident.getStatus();
         this.severity = incident.getSeverity();
         this.reportedById = incident.getReportedBy().getId();
+        this.reportedByName = incident.getReportedBy().getName();
     }
 
 

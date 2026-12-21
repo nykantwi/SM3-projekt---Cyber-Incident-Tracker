@@ -37,7 +37,7 @@ public class IncidentController {
 
         Incident incident = incidentService.getIncidentById(id);
         IncidentDTO incidentDTO = new IncidentDTO(incident);
-
+        incidentDTO.setReportedByEmail(incident.getReportedBy().getEmail());
 
         ctx.status(200).json(incidentDTO);
     }
