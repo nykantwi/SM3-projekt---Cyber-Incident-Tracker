@@ -11,6 +11,7 @@ import app.security.ISecurityDAO;
 import io.javalin.Javalin;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.HandlerType;
+import io.javalin.http.Handler;
 import jakarta.persistence.EntityManagerFactory;
 import lombok.NoArgsConstructor;
 import org.slf4j.Logger;
@@ -70,8 +71,14 @@ public class ApplicationConfig {
 
         SecurityController securityController = new SecurityController(userDAO);
 
-        app.beforeMatched("/incidents", securityController::authenticate);
-        app.beforeMatched("/incidents/*", securityController::authenticate);
+        Handler authenticateIncident = ctx -> {
+            // Browserens CORS-preflight sendes uden JWT.
+            if (ctx.method() != HandlerType.OPTIONS) {
+                securityController.authenticate(ctx);
+            }
+        };
+        app.beforeMatched("/incidents", authenticateIncident);
+        app.beforeMatched("/incidents/*", authenticateIncident);
 
         app.beforeMatched("/incidents/{id}", ctx -> {
             if (ctx.method() == HandlerType.DELETE) {
